@@ -1,0 +1,104 @@
+[gd_scene load_steps=12 format=3 uid="uid://df102x5xbiide"]
+
+[ext_resource type="Script" uid="uid://b8h68w0vgs7t5" path="res://floor.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://b2pehnkpgqde" path="res://player-controls.gd" id="1_ig7tw"]
+[ext_resource type="Shader" uid="uid://ck8phk3mg5rql" path="res://floor.gdshader" id="2_1bvp3"]
+[ext_resource type="Shader" uid="uid://drs4demw3c257" path="res://hole.gdshader" id="3_h2yge"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7dm0k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1bvp3"]
+render_priority = 0
+shader = ExtResource("2_1bvp3")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ig7tw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lquwl"]
+render_priority = 0
+shader = ExtResource("3_h2yge")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ig7tw"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.7689646, 0.6392914, 0, -0.6392914, 0.7689646, -9.215027, 11, 5.676646)
+
+[node name="Floor" type="StaticBody3D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("1_0xm2m")
+player = NodePath("../Player")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("PlaneMesh_7dm0k")
+surface_material_override/0 = SubResource("ShaderMaterial_1bvp3")
+
+[node name="FloorCollisionPolygon" type="CollisionPolygon3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.51774263, 0)
+polygon = PackedVector2Array(-0.6757194, -0.91512626, -9.929822, -10.006388, 10.085327, -9.996759, 10.272742, 10.177456, -10.259368, 10.153527, -10.079274, -9.657665, -0.83105147, -0.7509338, -1.0463711, 0.0116528375, -0.7592789, 0.61275095, -0.059492707, 0.953672, 0.523662, 0.8011547, 0.95429933, 0.33463085, 1.0260719, -0.3830977, 0.62234914, -0.9841962, -0.02809441, -1.1974256)
+debug_color = Color(0.7222124, 0.47747552, 0.090854816, 0.41960785)
+
+[node name="Cube" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6183739, 3.619637, -0.5883665)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube2" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0385599, 9.511696, 0.40637684)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube2"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube2"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube3" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.053565, -1.108037)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube3"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube3"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube4" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5637717, -2.110136)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube4"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube4"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+axis_lock_linear_y = true
+script = ExtResource("1_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.999, 0)
+mesh = SubResource("CylinderMesh_ig7tw")
+surface_material_override/0 = SubResource("ShaderMaterial_lquwl")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(0.5, 0, 0, 0, 0.39223665, 0.3100813, 0, -0.3100813, 0.39223665, 0, 3.8119574, 2.7261434)
+
+[node name="PlayerCollision" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CylinderShape3D_ig7tw")
+disabled = true
