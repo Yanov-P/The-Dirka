@@ -1,9 +1,9 @@
 shader_type spatial;
+stencil_mode write, compare_always, 1;
 
-render_mode unshaded, depth_draw_opaque;
+uniform sampler2D main_texture:source_color;
 
 void fragment() {
-    // ничего не рисуем — материал служит только для записи в stencil
-    ALBEDO = vec3(0.0);
-    ALPHA = 0.0;
+	vec4 sample = texture(main_texture, UV);
+	ALBEDO.rgb = sample.rgb;
 }

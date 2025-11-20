@@ -1,7 +1,9 @@
 shader_type spatial;
+render_mode unshaded, blend_mul, depth_test_inverted, depth_draw_never;
+stencil_mode read, write, compare_not_equal, 1;
 
-render_mode depth_draw_opaque;
+uniform vec3 shadow_colour:source_color = vec3(0.7,0.7,0.9);
 
 void fragment() {
-    ALBEDO = vec3(0.2, 0.2, 0.2);  // цвет пола — можно изменить
+	ALBEDO = shadow_colour;
 }

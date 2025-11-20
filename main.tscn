@@ -1,90 +1,65 @@
-[gd_scene load_steps=12 format=3 uid="uid://df102x5xbiide"]
+[gd_scene load_steps=13 format=3 uid="uid://df102x5xbiide"]
 
-[ext_resource type="Script" uid="uid://b8h68w0vgs7t5" path="res://floor.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://b8h68w0vgs7t5" path="res://floor-collision.gd" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://b2pehnkpgqde" path="res://player-controls.gd" id="1_ig7tw"]
-[ext_resource type="Shader" uid="uid://ck8phk3mg5rql" path="res://floor.gdshader" id="2_1bvp3"]
-[ext_resource type="Shader" uid="uid://drs4demw3c257" path="res://hole.gdshader" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://cc2ka1ao2xw0x" path="res://player.gd" id="3_h2yge"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7dm0k"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1bvp3"]
-render_priority = 0
-shader = ExtResource("2_1bvp3")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(0.15178606, 0.4057345, 0.07099245, 1)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_0xm2m"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ig7tw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ig7tw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_ig7tw"]
+[sub_resource type="GDScript" id="GDScript_h2yge"]
+script/source = "extends Button
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lquwl"]
-render_priority = 0
-shader = ExtResource("3_h2yge")
+@export var player_instance: Player
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_ig7tw"]
+func _ready():
+	print(\"hewwo\")
+		
+func _button_pressed():
+	print(\"Hello world!\") 
+"
 
 [node name="Node3D" type="Node3D"]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.7689646, 0.6392914, 0, -0.6392914, 0.7689646, -9.215027, 11, 5.676646)
 
-[node name="Floor" type="StaticBody3D" parent="." node_paths=PackedStringArray("player")]
+[node name="Floor" type="StaticBody3D" parent="." node_paths=PackedStringArray("player", "player_instance")]
 script = ExtResource("1_0xm2m")
 player = NodePath("../Player")
+player_instance = NodePath("../Player/Camera3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+transform = Transform3D(1000, 0, 0, 0, 1000, 0, 0, 0, 1000, 0, 0, 0)
+visible = false
 mesh = SubResource("PlaneMesh_7dm0k")
-surface_material_override/0 = SubResource("ShaderMaterial_1bvp3")
+surface_material_override/0 = SubResource("StandardMaterial3D_0xm2m")
 
 [node name="FloorCollisionPolygon" type="CollisionPolygon3D" parent="Floor"]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.51774263, 0)
 polygon = PackedVector2Array(-0.6757194, -0.91512626, -9.929822, -10.006388, 10.085327, -9.996759, 10.272742, 10.177456, -10.259368, 10.153527, -10.079274, -9.657665, -0.83105147, -0.7509338, -1.0463711, 0.0116528375, -0.7592789, 0.61275095, -0.059492707, 0.953672, 0.523662, 0.8011547, 0.95429933, 0.33463085, 1.0260719, -0.3830977, 0.62234914, -0.9841962, -0.02809441, -1.1974256)
 debug_color = Color(0.7222124, 0.47747552, 0.090854816, 0.41960785)
 
-[node name="Cube" type="RigidBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6183739, 3.619637, -0.5883665)
+[node name="Area3D" type="Area3D" parent="Floor"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube"]
-shape = SubResource("BoxShape3D_ig7tw")
-debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube"]
-mesh = SubResource("BoxMesh_7dm0k")
-skeleton = NodePath("")
-
-[node name="Cube2" type="RigidBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0385599, 9.511696, 0.40637684)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube2"]
-shape = SubResource("BoxShape3D_ig7tw")
-debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube2"]
-mesh = SubResource("BoxMesh_7dm0k")
-skeleton = NodePath("")
-
-[node name="Cube3" type="RigidBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.053565, -1.108037)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube3"]
-shape = SubResource("BoxShape3D_ig7tw")
-debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube3"]
-mesh = SubResource("BoxMesh_7dm0k")
-skeleton = NodePath("")
-
-[node name="Cube4" type="RigidBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5637717, -2.110136)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube4"]
-shape = SubResource("BoxShape3D_ig7tw")
-debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube4"]
-mesh = SubResource("BoxMesh_7dm0k")
-skeleton = NodePath("")
+[node name="BottomBoundaryCollider" type="CollisionShape3D" parent="Floor/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.4897294, 0)
+shape = SubResource("WorldBoundaryShape3D_0xm2m")
 
 [node name="Player" type="CharacterBody3D" parent="."]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
@@ -93,12 +68,1279 @@ script = ExtResource("1_ig7tw")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.999, 0)
+visible = false
 mesh = SubResource("CylinderMesh_ig7tw")
-surface_material_override/0 = SubResource("ShaderMaterial_lquwl")
+surface_material_override/0 = SubResource("StandardMaterial3D_h2yge")
 
 [node name="Camera3D" type="Camera3D" parent="Player"]
 transform = Transform3D(0.5, 0, 0, 0, 0.39223665, 0.3100813, 0, -0.3100813, 0.39223665, 0, 3.8119574, 2.7261434)
+script = ExtResource("3_h2yge")
 
 [node name="PlayerCollision" type="CollisionShape3D" parent="Player"]
 shape = SubResource("CylinderShape3D_ig7tw")
 disabled = true
+
+[node name="Cubes" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7190905, 2.323782, -16.958782)
+
+[node name="Cube" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70396996, 1.295855, 16.370415)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube113" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.476284, 1.295855, 16.370415)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube113"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube113"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube2" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9529638, 3.5792494, 17.365158)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube2"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube2"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube3" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.085596085, 2.729783, 15.850745)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube3"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube3"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube4" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.085596085, 1.2399898, 14.848646)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube4"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube4"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube5" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3898888, 1.295855, 16.370415)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube5"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube5"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube6" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0468225, 3.5792494, 17.365158)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube6"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube6"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube7" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0082626, 2.729783, 15.850745)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube7"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube7"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube8" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0082626, 1.2399898, 14.848646)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube8"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube8"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube9" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3898888, 1.295855, 13.256803)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube9"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube9"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube10" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0468225, 3.5792494, 14.251546)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube10"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube10"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube11" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0082626, 2.729783, 12.737133)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube11"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube11"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube12" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0082626, 1.2399898, 11.735034)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube12"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube12"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube13" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3898888, 1.295855, 21.414259)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube13"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube13"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube14" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0468225, 3.5792494, 22.409002)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube14"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube14"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube15" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0082626, 2.729783, 20.894588)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube15"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube15"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube16" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0082626, 1.2399898, 19.89249)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube16"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube16"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube17" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3898888, 1.295855, 9.4076395)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube17"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube17"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube18" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0468225, 3.5792494, 10.402383)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube18"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube18"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube19" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0082626, 2.729783, 8.887969)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube19"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube19"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube20" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0082626, 1.2399898, 7.885871)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube20"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube20"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube21" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.414092, 1.295855, 9.4076395)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube21"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube21"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube22" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.071026, -1.5083828, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube22"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube22"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube23" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.032466, 2.729783, 24.406343)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube23"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube23"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube24" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.032466, 1.2399898, 7.885871)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube24"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube24"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube25" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.414092, 1.295855, 14.809617)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube25"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube25"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube26" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.071026, -1.5083828, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube26"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube26"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube27" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.032466, 2.729783, 28.369354)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube27"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube27"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube28" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.032466, 1.2399898, 13.287848)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube28"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube28"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube29" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.414092, 1.295855, 18.264782)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube29"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube29"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube30" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.071026, -1.5083828, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube30"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube30"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube31" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.032466, 2.729783, 25.7238)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube31"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube31"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube32" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.032466, 1.2399898, 16.743011)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube32"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube32"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube33" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.414092, 1.295855, 18.264782)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube33"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube33"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube34" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.071026, -1.5083828, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube34"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube34"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube37" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.414611, -1.5083828, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube37"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube37"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube38" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.414611, -1.5083828, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube38"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube38"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube39" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.414611, -1.5083828, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube39"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube39"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube40" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.414611, -1.5083828, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube40"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube40"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube41" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.802693, -1.5083828, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube41"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube41"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube42" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.802693, -1.5083828, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube42"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube42"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube43" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.802693, -1.5083828, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube43"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube43"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube44" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.802693, -1.5083828, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube44"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube44"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube45" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.219998, -1.5083828, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube45"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube45"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube46" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.219998, -1.5083828, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube46"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube46"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube47" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.219998, -1.5083828, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube47"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube47"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube48" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.219998, -1.5083828, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube48"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube48"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube49" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.219998, -0.27944255, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube49"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube49"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube50" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.219998, -0.27944255, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube50"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube50"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube51" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.219998, -0.27944255, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube51"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube51"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube52" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.219998, -0.27944255, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube52"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube52"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube53" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7728815, -0.27944255, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube53"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube53"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube54" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7728815, -0.27944255, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube54"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube54"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube55" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7728815, -0.27944255, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube55"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube55"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube56" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7728815, -0.27944255, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube56"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube56"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube57" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.388139, -0.27944255, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube57"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube57"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube58" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.388139, -0.27944255, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube58"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube58"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube59" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.388139, -0.27944255, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube59"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube59"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube60" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.388139, -0.27944255, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube60"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube60"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube61" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.994479, -0.27944255, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube61"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube61"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube62" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.994479, -0.27944255, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube62"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube62"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube63" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.994479, -0.27944255, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube63"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube63"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube64" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.994479, -0.27944255, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube64"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube64"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube65" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.73056, 0.9490683, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube65"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube65"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube66" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.73056, 0.9490683, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube66"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube66"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube67" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.73056, 0.9490683, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube67"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube67"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube68" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.73056, 0.9490683, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube68"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube68"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube69" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.075614, 0.9490683, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube69"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube69"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube70" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.075614, 0.9490683, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube70"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube70"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube71" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.075614, 0.9490683, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube71"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube71"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube72" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.075614, 0.9490683, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube72"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube72"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube73" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.572785, 0.9490683, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube73"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube73"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube74" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.572785, 0.9490683, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube74"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube74"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube75" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.572785, 0.9490683, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube75"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube75"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube76" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.572785, 0.9490683, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube76"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube76"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube77" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.572785, 2.124174, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube77"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube77"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube78" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.572785, 2.124174, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube78"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube78"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube79" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.572785, 2.124174, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube79"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube79"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube80" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.572785, 2.124174, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube80"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube80"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube81" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.063943, 2.124174, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube81"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube81"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube82" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.063943, 2.124174, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube82"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube82"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube83" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.063943, 2.124174, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube83"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube83"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube84" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.063943, 2.124174, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube84"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube84"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube85" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.708888, 2.124174, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube85"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube85"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube86" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.708888, 2.124174, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube86"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube86"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube87" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.708888, 2.124174, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube87"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube87"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube88" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.708888, 2.124174, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube88"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube88"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube89" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.401389, 3.3811216, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube89"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube89"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube90" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.401389, 3.3811216, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube90"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube90"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube91" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.401389, 3.3811216, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube91"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube91"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube92" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.401389, 3.3811216, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube92"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube92"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube93" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.752938, 3.3811216, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube93"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube93"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube94" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.752938, 3.3811216, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube94"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube94"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube95" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.752938, 3.3811216, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube95"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube95"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube96" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.752938, 3.3811216, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube96"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube96"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube97" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.752938, 4.58687, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube97"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube97"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube98" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.752938, 4.58687, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube98"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube98"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube99" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.752938, 4.58687, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube99"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube99"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube100" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.752938, 4.58687, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube100"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube100"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube101" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.420299, 4.58687, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube101"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube101"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube102" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.420299, 4.58687, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube102"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube102"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube103" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.420299, 4.58687, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube103"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube103"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube104" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.420299, 4.58687, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube104"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube104"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube105" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.068997, 5.787384, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube105"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube105"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube106" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.068997, 5.787384, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube106"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube106"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube107" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.068997, 5.787384, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube107"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube107"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube108" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.068997, 5.787384, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube108"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube108"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube109" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.068997, 6.9266863, 19.061947)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube109"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube109"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube110" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.068997, 6.9266863, 20.253)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube110"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube110"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube111" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.068997, 6.9266863, 21.478275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube111"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube111"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube112" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.068997, 6.9266863, 22.694496)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube112"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube112"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube35" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.032466, 2.729783, 27.114794)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube35"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube35"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Cube36" type="RigidBody3D" parent="Cubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.032466, 1.2399898, 16.743011)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubes/Cube36"]
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.7668917, 0.28691947, 0.8559009, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cubes/Cube36"]
+mesh = SubResource("BoxMesh_7dm0k")
+skeleton = NodePath("")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Control" type="Control" parent="Node2D"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 647.0
+
+[node name="Button" type="Button" parent="Node2D/Control" node_paths=PackedStringArray("player_instance")]
+layout_mode = 0
+offset_right = 143.0
+offset_bottom = 30.0
+text = "size + 0.2"
+script = SubResource("GDScript_h2yge")
+player_instance = NodePath("../../../Player/Camera3D")
+
+[connection signal="body_entered" from="Floor/Area3D" to="Player/Camera3D" method="_on_area_3d_body_entered"]
+[connection signal="pressed" from="Node2D/Control/Button" to="Player/Camera3D" method="_on_button_pressed"]

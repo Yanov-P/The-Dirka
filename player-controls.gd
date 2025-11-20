@@ -1,8 +1,6 @@
 extends CharacterBody3D
 
-
 @export var SPEED = 5.0
-
 
 func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.

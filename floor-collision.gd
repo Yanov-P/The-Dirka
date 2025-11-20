@@ -1,27 +1,22 @@
 extends Node
-
-
-## Called when the node enters the scene tree for the first time.
-#
-#
-## Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta: float) -> void:
-	#pass
 	
 @export var player: Node3D
-# todo - get from player
-const player_size := 2.0
+@export var player_instance: Player
 
 const circle_points_amount := 10
-const floor_radius := 1000
+const floor_radius := 500
 	
 func _physics_process(delta: float) -> void:
+	adjust_collider()
+	
+func adjust_collider() -> void:
 	var center := player.transform.origin
 	
+	var player_size := player_instance.size
 	var radius := player_size / 2
 	
 	var inner_circle := generate_circle_points(center, radius, circle_points_amount)
-	var outer_circle := generate_circle_points(center, floor_radius, circle_points_amount, true);
+	var outer_circle := generate_circle_points(center, floor_radius * player_size, circle_points_amount, true)
 	
 	var player_generated_polygon := PackedVector2Array([])
 	player_generated_polygon.append_array(inner_circle)
